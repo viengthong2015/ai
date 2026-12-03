@@ -3423,3 +3423,800 @@ body {
         gap: 12px;
     }
 }
+
+
+/* ======================================================================
+   Four-topic deck: 1 problem, 2 data sources, 3 methodology, 4 results.
+   ====================================================================== */
+
+/* Topic title followed by a one-line subtitle (e.g. "3.1 …"). */
+.slide > h2.topic-title:has(+ .topic-subtitle) {
+    margin-bottom: 4px;
+}
+
+.topic-subtitle {
+    margin: 0 0 clamp(12px, 1.8vh, 20px);
+    padding-left: calc(clamp(48px, 4.5vw, 66px) + clamp(12px, 1.35vw, 20px));
+    color: var(--atlas-slate);
+    font-size: clamp(16px, 1.25vw, 21px);
+    font-weight: 600;
+}
+
+.topic-subtitle b {
+    margin-right: 0.3em;
+    color: var(--atlas-forest);
+    font-weight: 800;
+}
+
+.slide h3.topic-section-heading {
+    margin: clamp(14px, 2vh, 22px) 0 10px;
+    color: var(--atlas-ink);
+    font-size: clamp(17px, 1.3vw, 22px);
+    font-weight: 750;
+}
+
+/* ---------- Contents: four topic cards ---------- */
+.topic-agenda {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 24px);
+    margin-top: clamp(18px, 4vh, 44px);
+    counter-reset: none;
+}
+
+.topic-agenda article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: clamp(240px, 40vh, 340px);
+    padding: clamp(24px, 2vw, 32px) clamp(18px, 1.8vw, 28px) clamp(18px, 1.8vw, 28px);
+    overflow: hidden;
+    border: 1px solid var(--atlas-rule);
+    border-radius: 16px;
+    background: #FFFFFF;
+}
+
+.topic-agenda article::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: var(--atlas-gradient);
+}
+
+.topic-agenda__num {
+    position: absolute;
+    top: clamp(14px, 1.6vw, 22px);
+    right: clamp(16px, 1.6vw, 24px);
+    color: #DCEADF;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.topic-agenda .topic-icon {
+    margin-bottom: 6px;
+}
+
+.topic-agenda strong {
+    color: var(--atlas-ink);
+    font-size: clamp(19px, 1.55vw, 27px);
+    line-height: 1.3;
+}
+
+.topic-agenda em {
+    color: var(--atlas-forest);
+    font-size: clamp(14px, 1vw, 17px);
+    font-style: normal;
+    font-weight: 650;
+}
+
+.topic-agenda small {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--atlas-rule);
+    color: var(--atlas-slate);
+    font-size: clamp(14px, 0.95vw, 16px);
+    line-height: 1.5;
+}
+
+/* ---------- Topic 1: problem, significance, objectives ---------- */
+.short-three-grid.topic-problem-grid {
+    margin-top: 10px;
+}
+
+.topic-problem-grid article {
+    min-height: 0;
+    padding: clamp(18px, 1.6vw, 26px);
+}
+
+.topic-problem-grid ul {
+    margin: 0;
+    padding-left: 1.2em;
+}
+
+.topic-problem-grid li {
+    margin: 6px 0;
+    color: #5C6470;
+    font-size: clamp(16px, 1.12vw, 19px);
+    line-height: 1.5;
+}
+
+.topic-problem-slide .short-success-bar {
+    margin-top: clamp(16px, 2.6vh, 26px);
+    font-size: clamp(16px, 1.15vw, 20px);
+    line-height: 1.5;
+}
+
+.topic-problem-slide .short-success-bar strong {
+    color: #FFFFFF;
+    white-space: nowrap;
+}
+
+/* Background strip: population 2016 -> 2025 (live values). */
+.topic-context {
+    display: grid;
+    grid-template-columns: auto auto auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(14px, 1.6vw, 26px);
+    margin: 0 0 clamp(14px, 2.2vh, 22px);
+    padding: clamp(14px, 1.4vw, 20px) clamp(18px, 1.8vw, 26px);
+    border: 1px solid var(--atlas-rule);
+    border-radius: 14px;
+    background: #FFFFFF;
+}
+
+.topic-context > div {
+    display: grid;
+    gap: 2px;
+}
+
+.topic-context small {
+    color: var(--atlas-slate);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.topic-context strong {
+    color: var(--atlas-ink);
+    font-size: clamp(22px, 2vw, 32px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.topic-context > b {
+    color: var(--atlas-forest);
+    font-size: 26px;
+}
+
+.topic-context__growth {
+    padding: 6px 14px;
+    border-radius: 12px;
+    background: #EEF6F0;
+}
+
+.topic-context__growth strong {
+    color: var(--atlas-forest);
+    font-size: clamp(18px, 1.5vw, 24px);
+}
+
+.topic-context p {
+    margin: 0;
+    padding-left: clamp(14px, 1.6vw, 26px);
+    border-left: 1px solid var(--atlas-rule);
+    color: var(--atlas-slate);
+    font-size: clamp(15px, 1.1vw, 19px);
+    line-height: 1.5;
+}
+
+.slide .topic-problem-grid h3 {
+    font-size: clamp(21px, 1.7vw, 29px);
+}
+
+.topic-problem-grid p,
+.topic-problem-grid li {
+    font-size: clamp(16px, 1.25vw, 21px);
+}
+
+@media (max-width: 900px) {
+    .topic-context {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-context > b {
+        display: none;
+    }
+
+    .topic-context p {
+        padding-left: 0;
+        border-left: none;
+    }
+}
+
+/* ---------- Topic 2: data sources ---------- */
+.data-source-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(14px, 1.6vw, 22px);
+}
+
+.data-source-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(16px, 1.5vw, 24px);
+    border: 1px solid var(--atlas-rule);
+    border-top: 6px solid var(--atlas-forest);
+    border-radius: 16px;
+    background: #FFFFFF;
+}
+
+.data-source-card--support {
+    border-top-color: #9CC9AE;
+}
+
+.data-source-tag {
+    color: var(--atlas-forest);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.slide .data-source-card h3 {
+    margin: 0;
+    color: var(--atlas-ink);
+    font-size: clamp(18px, 1.4vw, 24px);
+}
+
+.data-source-card p {
+    margin: 0;
+    color: var(--atlas-slate);
+    font-size: clamp(15px, 1.05vw, 18px);
+    line-height: 1.55;
+}
+
+.data-source-card code {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #EEF6F0;
+    color: var(--atlas-ink);
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+}
+
+.data-source-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.data-source-metrics > div {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #F2F7F3;
+}
+
+.data-source-metrics .content-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+}
+
+.data-source-metrics strong {
+    color: var(--atlas-ink);
+    font-size: clamp(18px, 1.5vw, 26px);
+    line-height: 1.15;
+}
+
+.data-source-metrics small {
+    color: var(--atlas-slate);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.topic-data-slide .data-quality-gate {
+    margin-top: 0;
+}
+
+/* ---------- Topic 3: methodology ---------- */
+/* Numbered circles joined by a line. */
+.method-stepper {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 8px 0 4px;
+    padding: 0;
+    list-style: none;
+}
+
+.method-stepper li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    padding: 0 6px;
+    text-align: center;
+}
+
+.method-stepper li::before {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background: var(--atlas-rule);
+}
+
+.method-stepper li:first-child::before {
+    content: none;
+}
+
+.method-stepper li > span {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 6px;
+    border: 3px solid var(--atlas-forest);
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: var(--atlas-forest);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.method-stepper li.is-focus > span {
+    border-color: transparent;
+    background: var(--atlas-gradient);
+    color: #FFFFFF;
+}
+
+.method-stepper strong {
+    color: var(--atlas-ink);
+    font-size: clamp(15px, 1.1vw, 19px);
+    line-height: 1.3;
+}
+
+.method-stepper small {
+    color: var(--atlas-slate);
+    font-size: clamp(12px, 0.85vw, 14px);
+    line-height: 1.35;
+}
+
+.method-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 20px);
+}
+
+.method-card-grid article {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(14px, 1.4vw, 22px);
+    border: 1px solid var(--atlas-rule);
+    border-top: 5px solid var(--atlas-forest);
+    border-radius: 14px;
+    background: #FFFFFF;
+}
+
+.method-card__step {
+    color: var(--atlas-forest);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.slide .method-card-grid h4 {
+    margin: 0;
+    padding: 0;
+    color: var(--atlas-ink);
+    font-size: clamp(17px, 1.25vw, 21px);
+    font-weight: 750;
+}
+
+.method-card-grid code {
+    align-self: flex-start;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #EEF6F0;
+    color: var(--atlas-ink);
+    font-family: var(--font-mono);
+    font-size: clamp(14px, 1vw, 17px);
+    white-space: normal;
+}
+
+.method-card-grid p {
+    margin: 0;
+    color: var(--atlas-slate);
+    font-size: clamp(14px, 1vw, 17px);
+    line-height: 1.55;
+}
+
+.method-model-grid .content-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.method-result-strip,
+.method-task-bar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin: clamp(12px, 1.8vh, 18px) 0;
+    padding: 14px 20px;
+    border-radius: 14px;
+    background: var(--atlas-gradient);
+    color: #FFFFFF;
+    font-size: clamp(15px, 1.1vw, 19px);
+    line-height: 1.5;
+}
+
+.method-result-strip strong,
+.method-task-bar strong {
+    padding-right: 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+}
+
+.method-result-strip b {
+    font-size: 1.12em;
+    font-variant-numeric: tabular-nums;
+}
+
+.method-task-bar {
+    margin-top: 0;
+}
+
+.topic-method-slide .short-slide-note {
+    margin-top: clamp(14px, 2vh, 22px);
+}
+
+.topic-method-slide .correction-section-content {
+    display: grid;
+    gap: 18px;
+}
+
+/* ---------- Topic 4: results ---------- */
+.validation-slide .validation-chart {
+    height: clamp(260px, 38vh, 360px);
+    min-height: 0;
+}
+
+.topic-results-slide .short-result-summary {
+    margin-top: 0;
+}
+
+.topic-results-slide .short-result-summary article {
+    min-height: 110px;
+}
+
+.topic-results-slide .short-result-summary article:last-child {
+    border-top-color: var(--atlas-gold);
+}
+
+.topic-results-slide .short-result-summary article:last-child > strong {
+    color: var(--atlas-gold-text);
+}
+
+.results-forecast-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(14px, 1.6vw, 22px);
+    margin: 14px 0;
+}
+
+.results-panel {
+    padding: clamp(14px, 1.4vw, 20px);
+    border: 1px solid var(--atlas-rule);
+    border-radius: 14px;
+    background: #FFFFFF;
+}
+
+.slide .results-panel h3 {
+    margin: 0 0 10px;
+    font-size: clamp(16px, 1.2vw, 20px);
+}
+
+.results-table-scroll {
+    overflow-x: auto;
+}
+
+.results-panel .result-table {
+    font-size: clamp(13px, 0.95vw, 16px);
+}
+
+.results-panel .result-table th,
+.results-panel .result-table td {
+    padding: 8px 6px;
+    white-space: nowrap;
+}
+
+/* The legacy 110px cell minimum is too wide for this half-width panel. */
+.results-panel #live-future-table {
+    min-width: 100%;
+}
+
+.results-panel #live-future-table th,
+.results-panel #live-future-table td {
+    min-width: 0;
+}
+
+.results-panel .result-table td:first-child {
+    text-align: left;
+    white-space: nowrap;
+}
+
+.results-panel--conclusion ul {
+    margin: 0 0 12px;
+    padding-left: 1.2em;
+}
+
+.results-panel--conclusion ul:last-child {
+    margin-bottom: 0;
+}
+
+.results-panel--conclusion li {
+    margin: 5px 0;
+    color: var(--atlas-slate);
+    font-size: clamp(14px, 1vw, 17px);
+    line-height: 1.5;
+}
+
+.results-panel--conclusion li b {
+    color: var(--atlas-ink);
+}
+
+.slide .results-panel--conclusion h3:not(:first-child) {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--atlas-rule);
+}
+
+/* Two collapsed details share a row; an opened one takes the full width. */
+.details-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+    align-items: start;
+}
+
+.details-row > details {
+    min-width: 0;
+}
+
+.details-row > details[open] {
+    grid-column: 1 / -1;
+}
+
+.details-row > details > summary {
+    font-size: clamp(16px, 1.2vw, 20px);
+}
+
+/* Readable card labels on the four-topic slides. */
+.topic-problem-grid article > span,
+.topic-results-slide .short-result-summary article > span {
+    color: var(--atlas-forest);
+    font-size: clamp(14px, 0.95vw, 16px);
+    font-weight: 800;
+}
+
+.topic-results-slide .short-result-summary small {
+    font-size: 14px;
+}
+
+.topic-data-slide .data-quality-gate span {
+    font-size: 13px;
+}
+
+.topic-data-slide .data-quality-gate small,
+.data-source-tag,
+.method-card__step {
+    font-size: 14px;
+}
+
+.validation-slide .validation-choice small {
+    font-size: 14px;
+}
+
+/* ---------- Closing: demo steps beside compact references ---------- */
+.atlas-references {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: reference;
+}
+
+.atlas-references li {
+    position: relative;
+    padding: 0.5rem 0 0.5rem 2.2rem;
+    border-top: 1px solid var(--atlas-rule);
+    color: var(--atlas-ink);
+    font-size: clamp(0.9rem, 1vw, 1.08rem);
+    line-height: 1.45;
+    counter-increment: reference;
+}
+
+.atlas-references li::before {
+    content: "[" counter(reference) "]";
+    position: absolute;
+    left: 0;
+    color: var(--atlas-forest);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.atlas-references em {
+    color: var(--atlas-slate);
+}
+
+@media (max-width: 900px) {
+    .topic-agenda,
+    .details-row,
+    .data-source-grid,
+    .method-card-grid,
+    .results-forecast-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .data-source-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .method-stepper {
+        grid-auto-flow: row;
+        gap: 10px;
+    }
+
+    .method-stepper li {
+        grid-template-columns: 44px 1fr;
+        justify-items: start;
+        text-align: left;
+    }
+
+    .method-stepper li::before {
+        content: none;
+    }
+
+    .method-stepper li > span {
+        grid-row: 1 / 3;
+    }
+
+    .topic-subtitle {
+        padding-left: 0;
+    }
+}
+
+/* Four-topic slides on short screens (e.g. 1366 x 768 projectors). */
+@media (max-height: 820px) {
+    .slide > h2.topic-title:has(+ .topic-subtitle) {
+        margin-bottom: 0;
+    }
+
+    .topic-subtitle {
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .topic-agenda {
+        margin-top: 14px;
+    }
+
+    .topic-agenda article {
+        min-height: 0;
+        padding: 20px 18px 16px;
+    }
+
+    .topic-context {
+        margin-bottom: 12px;
+        padding: 10px 16px;
+    }
+
+    .topic-problem-grid article {
+        padding: 14px 18px;
+    }
+
+    .slide .topic-problem-grid h3 {
+        margin: 8px 0 6px;
+    }
+
+    .topic-problem-slide .short-success-bar {
+        margin-top: 12px;
+        padding: 12px 18px;
+    }
+
+    .data-source-card {
+        gap: 6px;
+        padding: 12px 16px;
+    }
+
+    .data-source-metrics > div {
+        padding: 8px 10px;
+    }
+
+    .data-source-metrics .content-icon {
+        display: none;
+    }
+
+    .slide h3.topic-section-heading {
+        margin: 10px 0 8px;
+    }
+
+    .topic-data-slide .data-quality-gate {
+        margin-bottom: 12px;
+    }
+
+    .topic-data-slide .data-quality-gate article {
+        min-height: 0;
+        padding: 10px 14px 10px 46px;
+    }
+
+    .method-stepper li > span {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 2px;
+        font-size: 15px;
+    }
+
+    .method-stepper li::before {
+        top: 17px;
+    }
+
+    .method-card-grid article {
+        gap: 5px;
+        padding: 12px 16px;
+    }
+
+    .method-model-grid .content-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .method-result-strip,
+    .method-task-bar {
+        margin: 10px 0;
+        padding: 10px 16px;
+    }
+
+    .method-task-bar {
+        margin-top: 0;
+    }
+
+    .validation-slide .validation-chart {
+        height: 230px;
+    }
+
+    .topic-results-slide .short-result-summary article {
+        min-height: 0;
+        padding: 12px 18px;
+    }
+
+    .results-forecast-grid {
+        margin: 10px 0;
+    }
+
+    .results-panel {
+        padding: 12px 14px;
+    }
+
+    .results-panel--conclusion li {
+        margin: 3px 0;
+    }
+
+    .details-row > details {
+        margin-bottom: 0;
+        padding: 6px 12px;
+    }
+
+    .details-row > details > summary {
+        padding: 0.55rem 0.8rem;
+    }
+}
