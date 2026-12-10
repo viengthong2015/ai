@@ -203,19 +203,19 @@ h2 {
     justify-content: center;
 }
 
-@media (max-width: 600px) {
-    .topic-title,
-    .topic-qa-title {
+@media screen and (max-width: 600px) {
+    :where(html:not(.print-mode)) .topic-title,
+    :where(html:not(.print-mode)) .topic-qa-title {
         align-items: flex-start;
         gap: 10px;
     }
 
-    .slide > h2.topic-title {
+    :where(html:not(.print-mode)) .slide > h2.topic-title {
         font-size: clamp(1.45rem, 6.5vw, 1.8rem);
         line-height: 1.3;
     }
 
-    .topic-icon {
+    :where(html:not(.print-mode)) .topic-icon {
         width: 42px;
         height: 42px;
         border-radius: 13px;
@@ -395,23 +395,23 @@ button.slide-overview-card.is-current {
     text-align: center;
 }
 
-@media (max-width: 600px) {
-    .controls {
+@media screen and (max-width: 600px) {
+    :where(html:not(.print-mode)) .controls {
         gap: 6px;
     }
 
-    .controls button {
+    :where(html:not(.print-mode)) .controls button {
         width: auto;
         padding-inline: 10px;
         font-size: 0.85rem;
     }
 
-    .slide-overview {
+    :where(html:not(.print-mode)) .slide-overview {
         width: calc(100vw - 20px);
         height: calc(100vh - 20px);
     }
 
-    .slide-overview-grid {
+    :where(html:not(.print-mode)) .slide-overview-grid {
         grid-template-columns: 1fr;
         padding: 14px;
     }
@@ -1585,53 +1585,53 @@ button.correction-baseline-tab.is-active:focus-visible {
     background: #14302A;
 }
 
-@media (max-width: 1100px) {
-    .correction-workflow {
+@media screen and (max-width: 1100px) {
+    :where(html:not(.print-mode)) .correction-workflow {
         grid-template-columns: 1fr;
     }
 
-    .correction-arrow {
+    :where(html:not(.print-mode)) .correction-arrow {
         min-height: 22px;
         transform: rotate(90deg);
     }
 
-    .correction-rule-grid,
-    .correction-results-layout {
+    :where(html:not(.print-mode)) .correction-rule-grid,
+    :where(html:not(.print-mode)) .correction-results-layout {
         grid-template-columns: 1fr;
     }
 
-    .correction-metric-grid {
+    :where(html:not(.print-mode)) .correction-metric-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 600px) {
-    .correction-metric-grid {
+@media screen and (max-width: 600px) {
+    :where(html:not(.print-mode)) .correction-metric-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .correction-baseline-tabs {
+    :where(html:not(.print-mode)) .correction-baseline-tabs {
         grid-template-columns: 1fr;
     }
 
-    button.correction-baseline-tab {
+    :where(html:not(.print-mode)) button.correction-baseline-tab {
         min-height: 56px;
     }
 
-    .correction-baseline-label {
+    :where(html:not(.print-mode)) .correction-baseline-label {
         white-space: normal;
     }
 
-    .correction-baseline-summary {
+    :where(html:not(.print-mode)) .correction-baseline-summary {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .correction-comparison-heading {
+    :where(html:not(.print-mode)) .correction-comparison-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .correction-comparison-heading span {
+    :where(html:not(.print-mode)) .correction-comparison-heading span {
         white-space: normal;
     }
 }
@@ -1809,8 +1809,8 @@ button.correction-baseline-tab.is-active:focus-visible {
     text-align: center;
 }
 
-@media (max-width: 800px) {
-    .result-summary-grid {
+@media screen and (max-width: 800px) {
+    :where(html:not(.print-mode)) .result-summary-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -2398,16 +2398,16 @@ button.correction-baseline-tab.is-active:focus-visible {
     margin-bottom: -2px;
 }
 
-@media (max-width: 900px) {
-    .short-overview-grid,
-    .short-three-grid,
-    .short-model-grid,
-    .short-two-column,
-    .short-data-layout,
-    .data-quality-gate,
-    .short-outlier-summary,
-    .short-result-summary { grid-template-columns: 1fr; }
-    .short-model-grid article.is-primary { transform: none; }
+@media screen and (max-width: 900px) {
+    :where(html:not(.print-mode)) .short-overview-grid,
+    :where(html:not(.print-mode)) .short-three-grid,
+    :where(html:not(.print-mode)) .short-model-grid,
+    :where(html:not(.print-mode)) .short-two-column,
+    :where(html:not(.print-mode)) .short-data-layout,
+    :where(html:not(.print-mode)) .data-quality-gate,
+    :where(html:not(.print-mode)) .short-outlier-summary,
+    :where(html:not(.print-mode)) .short-result-summary { grid-template-columns: 1fr; }
+    :where(html:not(.print-mode)) .short-model-grid article.is-primary { transform: none; }
 }
 
 .workflow-intro {
@@ -2671,14 +2671,14 @@ button.correction-baseline-tab.is-active:focus-visible {
 
 .references-grid strong { color: #14302A; font-size: 17px; }
 
-@media (max-width: 900px) {
-    .crisp-flow,
-    .limitations-grid,
-    .deployment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .architecture-flow { grid-template-columns: 1fr; margin: 12px 0; }
-    .architecture-flow article { width: 100%; min-height: auto; }
-    .architecture-flow > b { transform: rotate(90deg); text-align: center; }
-    .validation-chart { height: 280px; min-height: 280px; }
+@media screen and (max-width: 900px) {
+    :where(html:not(.print-mode)) .crisp-flow,
+    :where(html:not(.print-mode)) .limitations-grid,
+    :where(html:not(.print-mode)) .deployment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :where(html:not(.print-mode)) .architecture-flow { grid-template-columns: 1fr; margin: 12px 0; }
+    :where(html:not(.print-mode)) .architecture-flow article { width: 100%; min-height: auto; }
+    :where(html:not(.print-mode)) .architecture-flow > b { transform: rotate(90deg); text-align: center; }
+    :where(html:not(.print-mode)) .validation-chart { height: 280px; min-height: 280px; }
 }
 
 
@@ -2743,8 +2743,8 @@ button.correction-baseline-tab.is-active:focus-visible {
     text-align: left;
 }
 
-@media (max-width: 900px) {
-    .panel-container { flex-direction: column; }
+@media screen and (max-width: 900px) {
+    :where(html:not(.print-mode)) .panel-container { flex-direction: column; }
 }
 
 /* ======================================================================
@@ -3140,24 +3140,24 @@ body {
     font-weight: 500;
 }
 
-@media (max-width: 900px) {
-    .slide.atlas-sheet.active {
+@media screen and (max-width: 900px) {
+    :where(html:not(.print-mode)) .slide.atlas-sheet.active {
         display: block;
         overflow-y: auto;
     }
 
-    .atlas-ribbon,
-    .atlas-ribbon__group-body,
-    .atlas-closing__grid {
+    :where(html:not(.print-mode)) .atlas-ribbon,
+    :where(html:not(.print-mode)) .atlas-ribbon__group-body,
+    :where(html:not(.print-mode)) .atlas-closing__grid {
         grid-template-columns: 1fr;
         gap: 1.2rem;
     }
 
-    .atlas-team__cohort {
+    :where(html:not(.print-mode)) .atlas-team__cohort {
         margin-left: 0;
     }
 
-    .atlas-ribbon__group--forecast {
+    :where(html:not(.print-mode)) .atlas-ribbon__group--forecast {
         padding-left: 0;
         border-left: none;
     }
@@ -3377,8 +3377,8 @@ body {
     display: none;
 }
 
-@media (max-width: 900px) {
-    .atlas-cover .atlas-cover__body {
+@media screen and (max-width: 900px) {
+    :where(html:not(.print-mode)) .atlas-cover .atlas-cover__body {
         grid-template-columns: 1fr;
         grid-template-areas:
             "intro"
@@ -3386,7 +3386,7 @@ body {
             "cards";
     }
 
-    .atlas-cover__cards {
+    :where(html:not(.print-mode)) .atlas-cover__cards {
         grid-template-columns: 1fr;
     }
 }
@@ -3414,12 +3414,12 @@ body {
     font-size: clamp(1.5rem, 2.3vw, 2.5rem);
 }
 
-@media (max-height: 820px) {
-    .atlas-cover .atlas-sheet__title {
+@media screen and (max-height: 820px) {
+    :where(html:not(.print-mode)) .atlas-cover .atlas-sheet__title {
         font-size: clamp(2.6rem, 5.4vw, 5.6rem);
     }
 
-    .slide.atlas-sheet.atlas-cover {
+    :where(html:not(.print-mode)) .slide.atlas-sheet.atlas-cover {
         gap: 12px;
     }
 }
@@ -3620,16 +3620,16 @@ body {
     font-size: clamp(16px, 1.25vw, 21px);
 }
 
-@media (max-width: 900px) {
-    .topic-context {
+@media screen and (max-width: 900px) {
+    :where(html:not(.print-mode)) .topic-context {
         grid-template-columns: 1fr;
     }
 
-    .topic-context > b {
+    :where(html:not(.print-mode)) .topic-context > b {
         display: none;
     }
 
-    .topic-context p {
+    :where(html:not(.print-mode)) .topic-context p {
         padding-left: 0;
         border-left: none;
     }
@@ -4058,165 +4058,255 @@ body {
     color: var(--atlas-slate);
 }
 
-@media (max-width: 900px) {
-    .topic-agenda,
-    .details-row,
-    .data-source-grid,
-    .method-card-grid,
-    .results-forecast-grid {
+@media screen and (max-width: 900px) {
+    :where(html:not(.print-mode)) .topic-agenda,
+    :where(html:not(.print-mode)) .details-row,
+    :where(html:not(.print-mode)) .data-source-grid,
+    :where(html:not(.print-mode)) .method-card-grid,
+    :where(html:not(.print-mode)) .results-forecast-grid {
         grid-template-columns: 1fr;
     }
 
-    .data-source-metrics {
+    :where(html:not(.print-mode)) .data-source-metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .method-stepper {
+    :where(html:not(.print-mode)) .method-stepper {
         grid-auto-flow: row;
         gap: 10px;
     }
 
-    .method-stepper li {
+    :where(html:not(.print-mode)) .method-stepper li {
         grid-template-columns: 44px 1fr;
         justify-items: start;
         text-align: left;
     }
 
-    .method-stepper li::before {
+    :where(html:not(.print-mode)) .method-stepper li::before {
         content: none;
     }
 
-    .method-stepper li > span {
+    :where(html:not(.print-mode)) .method-stepper li > span {
         grid-row: 1 / 3;
     }
 
-    .topic-subtitle {
+    :where(html:not(.print-mode)) .topic-subtitle {
         padding-left: 0;
     }
 }
 
 /* Four-topic slides on short screens (e.g. 1366 x 768 projectors). */
-@media (max-height: 820px) {
-    .slide > h2.topic-title:has(+ .topic-subtitle) {
+@media screen and (max-height: 820px) {
+    :where(html:not(.print-mode)) .slide > h2.topic-title:has(+ .topic-subtitle) {
         margin-bottom: 0;
     }
 
-    .topic-subtitle {
+    :where(html:not(.print-mode)) .topic-subtitle {
         margin-bottom: 10px;
         font-size: 16px;
     }
 
-    .topic-agenda {
+    :where(html:not(.print-mode)) .topic-agenda {
         margin-top: 14px;
     }
 
-    .topic-agenda article {
+    :where(html:not(.print-mode)) .topic-agenda article {
         min-height: 0;
         padding: 20px 18px 16px;
     }
 
-    .topic-context {
+    :where(html:not(.print-mode)) .topic-context {
         margin-bottom: 12px;
         padding: 10px 16px;
     }
 
-    .topic-problem-grid article {
+    :where(html:not(.print-mode)) .topic-problem-grid article {
         padding: 14px 18px;
     }
 
-    .slide .topic-problem-grid h3 {
+    :where(html:not(.print-mode)) .slide .topic-problem-grid h3 {
         margin: 8px 0 6px;
     }
 
-    .topic-problem-slide .short-success-bar {
+    :where(html:not(.print-mode)) .topic-problem-slide .short-success-bar {
         margin-top: 12px;
         padding: 12px 18px;
     }
 
-    .data-source-card {
+    :where(html:not(.print-mode)) .data-source-card {
         gap: 6px;
         padding: 12px 16px;
     }
 
-    .data-source-metrics > div {
+    :where(html:not(.print-mode)) .data-source-metrics > div {
         padding: 8px 10px;
     }
 
-    .data-source-metrics .content-icon {
+    :where(html:not(.print-mode)) .data-source-metrics .content-icon {
         display: none;
     }
 
-    .slide h3.topic-section-heading {
+    :where(html:not(.print-mode)) .slide h3.topic-section-heading {
         margin: 10px 0 8px;
     }
 
-    .topic-data-slide .data-quality-gate {
+    :where(html:not(.print-mode)) .topic-data-slide .data-quality-gate {
         margin-bottom: 12px;
     }
 
-    .topic-data-slide .data-quality-gate article {
+    :where(html:not(.print-mode)) .topic-data-slide .data-quality-gate article {
         min-height: 0;
         padding: 10px 14px 10px 46px;
     }
 
-    .method-stepper li > span {
+    :where(html:not(.print-mode)) .method-stepper li > span {
         width: 36px;
         height: 36px;
         margin-bottom: 2px;
         font-size: 15px;
     }
 
-    .method-stepper li::before {
+    :where(html:not(.print-mode)) .method-stepper li::before {
         top: 17px;
     }
 
-    .method-card-grid article {
+    :where(html:not(.print-mode)) .method-card-grid article {
         gap: 5px;
         padding: 12px 16px;
     }
 
-    .method-model-grid .content-icon {
+    :where(html:not(.print-mode)) .method-model-grid .content-icon {
         width: 32px;
         height: 32px;
     }
 
-    .method-result-strip,
-    .method-task-bar {
+    :where(html:not(.print-mode)) .method-result-strip,
+    :where(html:not(.print-mode)) .method-task-bar {
         margin: 10px 0;
         padding: 10px 16px;
     }
 
-    .method-task-bar {
+    :where(html:not(.print-mode)) .method-task-bar {
         margin-top: 0;
     }
 
-    .validation-slide .validation-chart {
+    :where(html:not(.print-mode)) .validation-slide .validation-chart {
         height: 230px;
     }
 
-    .topic-results-slide .short-result-summary article {
+    :where(html:not(.print-mode)) .topic-results-slide .short-result-summary article {
         min-height: 0;
         padding: 12px 18px;
     }
 
-    .results-forecast-grid {
+    :where(html:not(.print-mode)) .results-forecast-grid {
         margin: 10px 0;
     }
 
-    .results-panel {
+    :where(html:not(.print-mode)) .results-panel {
         padding: 12px 14px;
     }
 
-    .results-panel--conclusion li {
+    :where(html:not(.print-mode)) .results-panel--conclusion li {
         margin: 3px 0;
     }
 
-    .details-row > details {
+    :where(html:not(.print-mode)) .details-row > details {
         margin-bottom: 0;
         padding: 6px 12px;
     }
 
-    .details-row > details > summary {
+    :where(html:not(.print-mode)) .details-row > details > summary {
         padding: 0.55rem 0.8rem;
+    }
+}
+
+/* ======================================================================
+   PDF export (print mode). js.js adds html.print-mode before printing:
+   every slide becomes one page of --print-page-width x --print-page-height
+   (the viewport at export time), so the PDF matches the screen.
+   ====================================================================== */
+html.print-mode {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+html.print-mode .header-container,
+html.print-mode .progress,
+html.print-mode .controls,
+html.print-mode .slide-number,
+html.print-mode .slide-overview,
+html.print-mode .slide details,
+html.print-mode .details-row,
+html.print-mode .modebar-container,
+html.print-mode .interactive-chart-hint {
+    display: none !important;
+}
+
+html.print-mode .slide-container {
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+}
+
+html.print-mode .slide {
+    position: relative;
+    inset: auto;
+    display: block;
+    box-sizing: border-box;
+    width: var(--print-page-width);
+    height: var(--print-page-height);
+    margin: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 0;
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+    break-after: page;
+    page-break-after: always;
+}
+
+html.print-mode .slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+}
+
+html.print-mode .slide.atlas-sheet {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: clamp(16px, 2.4vh, 32px);
+}
+
+/* Gradient-clipped text leaves a hairline seam in Chrome's PDF output:
+   print those titles in the gradient's dark green instead. */
+html.print-mode .slide > h2:not(.topic-title),
+html.print-mode .slide > h2.topic-title > span:last-child,
+html.print-mode .slide .atlas-sheet__title {
+    background: none;
+    color: #0B5D3B;
+    -webkit-text-fill-color: currentColor;
+}
+
+/* Page number in the bottom-right corner (not on the cover). */
+html.print-mode .slide:not([data-print-number=""])::after {
+    content: attr(data-print-number);
+    position: absolute;
+    right: 24px;
+    bottom: 14px;
+    color: var(--atlas-slate);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+@media print {
+    html.print-mode,
+    html.print-mode body {
+        width: auto;
+        height: auto;
+        overflow: visible !important;
+        background: var(--atlas-paper);
     }
 }

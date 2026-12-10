@@ -454,6 +454,101 @@ function togglePresentationFullscreen() {
     }
 }
 
+// PDF EXPORT
+// Uses the browser's print dialog ("Save as PDF"). Print mode lays every
+// slide out as one page with the size of the current viewport, so viewport
+// units, media queries and chart sizes are the same on screen and on paper.
+let printModeActive = false;
+
+function visiblePlotlyCharts() {
+    if (!window.Plotly) return [];
+    // All Plotly charts, including the cover chart.
+    return [...document.querySelectorAll('.slide .js-plotly-plot')]
+        .filter(chart => chart.getClientRects().length);
+}
+
+function relayoutChartsNow() {
+    // Same as Plotly.Plots.resize, without its 100 ms delay, so it also
+    // works from the synchronous beforeprint event (Ctrl+P).
+    return visiblePlotlyCharts().map(chart => {
+        delete chart.layout.width;
+        delete chart.layout.height;
+        return Plotly.relayout(chart, { autosize: true }).catch(() => {});
+    });
+}
+
+function fitSlidesToPages(pageWidth, pageHeight) {
+    // Scale down any slide whose content is taller than one page.
+    slides.forEach(slide => {
+        slide.scrollTop = 0;
+        const overflow = slide.scrollHeight / slide.clientHeight;
+        if (overflow > 1.01) {
+            const zoom = Math.max(0.6, 1 / overflow);
+            slide.style.zoom = zoom;
+            slide.style.width = `${pageWidth / zoom}px`;
+            slide.style.height = `${pageHeight / zoom}px`;
+        }
+    });
+}
+
+function enterPrintMode() {
+    if (printModeActive) return [];
+    printModeActive = true;
+    closeSlideOverview();
+
+    const root = document.documentElement;
+    const pageWidth = root.clientWidth || window.innerWidth;
+    const pageHeight = root.clientHeight || window.innerHeight;
+    root.style.setProperty('--print-page-width', `${pageWidth}px`);
+    root.style.setProperty('--print-page-height', `${pageHeight}px`);
+
+    let pageStyle = document.getElementById('print-page-size');
+    if (!pageStyle) {
+        pageStyle = document.createElement('style');
+        pageStyle.id = 'print-page-size';
+        document.head.appendChild(pageStyle);
+    }
+    pageStyle.textContent = `@page { size: ${pageWidth}px ${pageHeight}px; margin: 0; }`;
+
+    slides.forEach((slide, index) => {
+        // Page number on every slide except the cover.
+        slide.dataset.printNumber = index ? `${index + 1} / ${slides.length}` : '';
+    });
+    root.classList.add('print-mode');
+    fitSlidesToPages(pageWidth, pageHeight);
+    return relayoutChartsNow();
+}
+
+function exitPrintMode() {
+    if (!printModeActive) return;
+    printModeActive = false;
+    document.documentElement.classList.remove('print-mode');
+    slides.forEach(slide => {
+        slide.style.zoom = '';
+        slide.style.width = '';
+        slide.style.height = '';
+    });
+    requestAnimationFrame(() => resizeVisiblePlotlyCharts());
+}
+
+async function exportPresentationPdf() {
+    const button = document.getElementById('presentation-pdf');
+    if (button) button.disabled = true;
+    try {
+        await Promise.allSettled(enterPrintMode());
+        await document.fonts?.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        // Chrome and Edge wait here until the print dialog is closed.
+        window.print();
+    } finally {
+        exitPrintMode();
+        if (button) button.disabled = false;
+    }
+}
+
+window.addEventListener('beforeprint', () => { enterPrintMode(); });
+window.addEventListener('afterprint', exitPrintMode);
+
 document.addEventListener('fullscreenchange', () => {
     const button = document.getElementById('presentation-fullscreen');
     if (!button) return;
